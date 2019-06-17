@@ -12,7 +12,7 @@ Standing tests evaluate the performance of disturbance rejection when you push t
 
 # Walking in place
 
-Walking in place evaluates the lateral walking performance and is cheap to reproduce. It corresponds to the _ashibumi_ plan in the controller (from Japanese 足踏み, which means "walking in place" and has the benefit of beginning with an 'a' so that the plan appears first in the list).
+Walking in place evaluates the lateral walking performance and is cheap to reproduce. It corresponds to the _ashibumi_ plan in the controller (from Japanese 足踏み which means "walking in place"; it has the benefit of beginning with an 'a' so that the plan appears first in the list).
 
 ## Examples
 
