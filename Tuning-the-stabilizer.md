@@ -1,0 +1,19 @@
+The stabilizer of this controller realizes [linear inverted pendulum tracking](https://doi.org/10.1109/IROS.2010.5651082). It is documented in the following [paper](https://hal.archives-ouvertes.fr/hal-01875387/document), [slides](https://scaron.info/slides/jrl-2018.pdf) and [poster](https://scaron.info/files/icra-2019/poster.pdf). We will now discuss the process of tuning the stabilizer gains.
+
+There are two sets of gain to tune in the stabilizer: _admittance gains_ (force control) and _DCM tracking gains_ (position control). We cannot achieve perfect position and force control at the same time due to delays and modelling errors; what we are aiming for is a compromise between the two, for a given task (usually walking). Larger admittances make the floating base more compliant, improving force control in the short term but degrading position tracking in the long term. Meanwhile, larger DCM tracking gains make the floating base stiffer, improving position tracking in the long term but yielding oscillations for high values. The threshold at which these oscillations appear depends on admittances (larger admittances lower the threshold)
+
+# Standing tests
+
+Standing tests evaluate the performance of disturbance rejection when you push the robot at the trunk.
+
+# Walking in place
+
+Walking in place evaluates the lateral walking performance and is cheap to reproduce. It corresponds to the _ashibumi_ plan in the controller (from Japanese 足踏み, which means "walking in place" and has the benefit of beginning with an 'a' so that the plan appears first in the list).
+
+Here are two plots ran on the HRP-4 hardware where we increased the ankle CoP admittance from ``0.01`` to ``0.02``:
+
+...
+
+# Walking forward
+
+...
