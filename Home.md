@@ -1,1 +1,3 @@
-Welcome to the lipm_walking_controller wiki!
+In this wiki you can find the following documentation:
+
+- [[Tuning the stabilizer]]
