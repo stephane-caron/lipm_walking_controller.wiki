@@ -1,6 +1,10 @@
 The stabilizer of this controller realizes [linear inverted pendulum tracking](https://doi.org/10.1109/IROS.2010.5651082). It is documented in the following [paper](https://hal.archives-ouvertes.fr/hal-01875387/document), [slides](https://scaron.info/slides/jrl-2018.pdf) and [poster](https://scaron.info/files/icra-2019/poster.pdf). We will now discuss the process of tuning the stabilizer gains.
 
-There are two sets of gain to tune in the stabilizer: _admittance gains_ (force control) and _DCM tracking gains_ (position control). We cannot achieve perfect position and force control at the same time due to delays and modelling errors; what we are aiming for is a compromise between the two, for a given task (usually walking). Larger admittances make the floating base more compliant, improving force control in the short term but degrading position tracking in the long term. Meanwhile, larger DCM tracking gains make the floating base stiffer, improving position tracking in the long term but yielding oscillations for high values. The threshold at which these oscillations appear depends on admittances (larger admittances lower the threshold)
+# Stabilizer gains
+
+There are two sets of gain to tune in the stabilizer: _admittance gains_ (force control) and _DCM tracking gains_ (position control). We cannot achieve perfect position and force control at the same time due to delays and modelling errors; what we are aiming for is a compromise between the two, for a given task (usually walking).
+
+Larger admittances make the floating base more compliant, improving force control in the short term but degrading position tracking in the long term. Meanwhile, larger DCM tracking gains make the floating base stiffer, improving position tracking in the long term but yielding oscillations for high values. The threshold at which these oscillations appear depends on admittances (larger admittances lower the threshold).
 
 # Standing tests
 
