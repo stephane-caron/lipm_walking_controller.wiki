@@ -8,7 +8,18 @@ As a first approximation, we can imagine that these gains tune the compliance/st
 
 # Standing tests
 
-Standing tests evaluate the performance of disturbance rejection when you push the robot at the trunk.
+Standing tests evaluate the performance of disturbance rejection when you push the robot at the trunk. They are useful to debug 
+
+- Put the robot on the ground in standing posture
+- Push the robot sagitally or laterally until the measured ZMP at ground level is halfway (or all the way) between its rest position and the boundary of the support area
+- Stop pushing
+- Observe how the DCM returns to equilibrium
+
+Here is an example from a Choreonoid simulation of the HRP-4 robot model:
+
+<a href="https://raw.githubusercontent.com/wiki/stephane-caron/lipm_walking_controller/img/sim_dcm_pi_1_10.png" title="DCM gains are P=1 and I=10"><img src="https://raw.githubusercontent.com/wiki/stephane-caron/lipm_walking_controller/img/sim_dcm_pi_1_10" width="50%"></a><a href="https://raw.githubusercontent.com/wiki/stephane-caron/lipm_walking_controller/img/sim_dcm_pi_2_5.png" title="DCM gains are P=2 and I=5"><img src="https://raw.githubusercontent.com/wiki/stephane-caron/lipm_walking_controller/img/sim_dcm_pi_2_5.png" width="50%"></a>
+
+In the left plot, DCM proportional and integral gains were set to ``P=1`` and ``I=10``, and we see that the DCM is overdamped. In the right plot, gains were set to ``P=2`` and ``I=5``, yielding a better performance (the DCM is only slightly underdamped). Note that the choice of PID gains for DCM tracking is affected by admittances: larger admittances tend to increase overshoot, but also decrease return time. To address this, [Kajita et al.](https://doi.org/10.1109/IROS.2010.5651082) chose to collectively model the performance of force control by a first order lag (whose time constant depends on all admittance gains).
 
 # Walking in place
 
