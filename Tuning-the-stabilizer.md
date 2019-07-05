@@ -9,15 +9,15 @@ As a first approximation, we can imagine that these gains tune the compliance/st
 Here is the list of main gains to configure and their rule-of-thumb effect:
 
 <table>
-<tr><td><b>Gain</b></td><td><b>Increasing yields...</b></td></tr>
-<tr><td>LIPM tracking: <i>DCMp</i></td><td>Stiffer position control</td></tr>
-<tr><td>LIPM tracking: <i>DCMi</i></td><td>Reduced steady-state error, stiffer position controller</td></tr>
-<tr><td>LIPM tracking: <i>ZMP</i></td><td>Damped oscillations (allows for higher <i>DCMp</i>) but more position compliance</td></tr>
-<tr><td>Foot admittance: <i>CoPx</i></td><td>Better CoP control but more position compliance in sagittal direction</td></tr>
-<tr><td>Foot admittance: <i>CoPy</i></td><td>Better CoP control but more position compliance in lateral direction</td></tr>
-<tr><td>Foot admittance: <i>DFz</i></td><td>Better foot pressure tracking in double support, possibly more vertical oscillations</td></tr>
-<tr><td>CoM admittance: <i>Ax</i></td><td>Better ZMP control but more position compliance in sagittal direction</td></tr>
-<tr><td>CoM admittance: <i>Ay</i></td><td>Better ZMP control but more position compliance in lateral direction</td></tr>
+<tr><td><b>Gain</b></td><td><b>Effect of increasing</b></td></tr>
+<tr><td>LIPM tracking: <i>DCMp</i></td><td>Stiffens position control</td></tr>
+<tr><td>LIPM tracking: <i>DCMi</i></td><td>Reduces steady-state error, stiffens position controller</td></tr>
+<tr><td>LIPM tracking: <i>ZMP</i></td><td>Damps oscillations (allows higher <i>DCMp</i>) but increases position compliance</td></tr>
+<tr><td>Foot admittance: <i>CoPx</i></td><td>Improves CoP control but increases sagittal position compliance</td></tr>
+<tr><td>Foot admittance: <i>CoPy</i></td><td>Improves CoP control but increases lateral position compliance</td></tr>
+<tr><td>Foot admittance: <i>DFz</i></td><td>Improves foot pressure tracking in double support, can yield vertical oscillations</td></tr>
+<tr><td>CoM admittance: <i>Ax</i></td><td>Improves ZMP control but increases sagittal position compliance</td></tr>
+<tr><td>CoM admittance: <i>Ay</i></td><td>Improves ZMP control but increases lateral position compliance</td></tr>
 </table>
 
 You can debug them with the ``Tracking DCM X/Y`` and ``Tracking DCM-ZMP X/Y`` plots, except for the foot *DFz* admittance which is better checked in ``Foot pressure both``.
@@ -25,10 +25,10 @@ You can debug them with the ``Tracking DCM X/Y`` and ``Tracking DCM-ZMP X/Y`` pl
 Additionally, there are three gains for vertical drift control:
 
 <table>
-<tr><td><b>Gain</b></td><td><b>Increasing yields...</b></td></tr>
+<tr><td><b>Gain</b></td><td><b>Effect of increasing</b></td></tr>
 <tr><td>VDC: <i>frequency</i></td><td>Faster foot height averaging in double support</td></tr>
 <tr><td>VDC: <i>stiffness</i></td><td>Faster foot height drift correction in single support</td></tr>
-<tr><td>VDC: <i>damping</i></td><td>Damp potential oscillations in double support</td></tr>
+<tr><td>VDC: <i>damping</i></td><td>Damps potential oscillations in double support</td></tr>
 </table>
 
 These gains are not critical, their purpose is to avoid long-term drift after several steps. Use the ``Swing foot Z`` plot to debug them.
