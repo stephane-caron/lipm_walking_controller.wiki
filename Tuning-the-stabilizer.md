@@ -6,6 +6,23 @@ There are two sets of gain to tune in the stabilizer: _admittance gains_ (force 
 
 As a first approximation, we can imagine that these gains tune the compliance/stiffness of the floating base of the robot (recall that we don't control the DCM _per se_ but [because it is the best way to control the floating base](https://scaron.info/slides/jpl-2019.pdf#page=28)). Larger admittances make the floating base more compliant, improving force control in the short term but degrading position tracking in the long term. Meanwhile, larger DCM tracking gains make the floating base stiffer, improving position tracking in the short term but yielding oscillations for high values. The threshold at which these oscillations appear depends on admittances (larger admittances lower the threshold).
 
+Here is the list of gains to configure, useful plots to debug them, and their rule-of-thumb effect:
+
+<table>
+<tr><td><b>Gain</b></td><td><b>Plot</b></td><td><b>Increasing yields...</b></td></tr>
+<tr><td>LIPM tracking: <i>DCMp</i></td><td>Tracking DCM X/Y</td><td>Stiffer position control</td></tr>
+<tr><td>LIPM tracking: <i>DCMi</i></td><td>Tracking DCM X/Y</td><td>Reduced steady-state error, stiffer position controller</td></tr>
+<tr><td>LIPM tracking: <i>ZMP</i></td><td>Tracking DCM X/Y</td><td>Damped oscillations (allows for higher <i>DCMp</i>) but more position compliance</td></tr>
+<tr><td>Foot admittance: <i>CoPx</i></td><td>Tracking DCM-ZMP X</td><td>Better CoP control but more position compliance in sagittal direction</td></tr>
+<tr><td>Foot admittance: <i>CoPy</i></td><td>Tracking DCM-ZMP Y</td><td>Better CoP control but more position compliance in lateral direction</td></tr>
+<tr><td>Foot admittance: <i>DFz</i></td><td>Foot pressure both</td><td>Better foot pressure tracking in double support, possibly more vertical oscillations</td></tr>
+<tr><td>CoM admittance: <i>Ax</i></td><td>Tracking DCM-ZMP X</td><td>Better ZMP control but more position compliance in sagittal direction</td></tr>
+<tr><td>CoM admittance: <i>Ay</i></td><td>Tracking DCM-ZMP X</td><td>Better ZMP control but more position compliance in lateral direction</td></tr>
+<tr><td>VDC: <i>frequency</i></td><td>Swing foot Z</td><td>Faster foot height averaging in double support</td></tr>
+<tr><td>VDC: <i>stiffness</i></td><td>Swing foot Z</td><td>Faster foot height drift correction in single support</td></tr>
+<tr><td>VDC: <i>damping</i></td><td>Swing foot Z</td><td>Damp potential oscillations in double support</td></tr>
+</table>
+
 # Standing tests
 
 Standing tests evaluate the performance of disturbance rejection when you push the robot at the trunk. They are useful to debug 
