@@ -1,5 +1,6 @@
-Footstep plans are stored per robot model in the controller's configuration
-file ``LIPMWalking.conf.cmake``. Each plan specifies:
+Footstep plans are stored per robot model in the controller's [configuration
+file](https://github.com/stephane-caron/lipm\_walking\_controller/blob/master/etc/LIPMWalking.conf.cmake).
+Each plan specifies:
 
 - Phase durations for single and double support
 - Apex height for swing foot trajectories
