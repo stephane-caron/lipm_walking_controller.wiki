@@ -1,37 +1,36 @@
-The stabilizer of this controller realizes [linear inverted pendulum tracking](https://doi.org/10.1109/IROS.2010.5651082). It is documented in the following [paper](https://hal.archives-ouvertes.fr/hal-01875387/document), [slides](https://scaron.info/slides/jpl-2019.pdf) and [poster](https://scaron.info/files/icra-2019/poster.pdf). We will now discuss the process of tuning the stabilizer gains.
+The stabilizer performs feedback control to make the robot track the desired walking pattern. The stabilizer of this controller is based on [linear inverted pendulum tracking](https://doi.org/10.1109/IROS.2010.5651082). It is documented in the following [paper](https://hal.archives-ouvertes.fr/hal-01875387/document), [slides](https://scaron.info/slides/jpl-2019.pdf) and [poster](https://scaron.info/files/icra-2019/poster.pdf). We will now discuss the process of tuning its gains.
 
 # Stabilizer gains
 
-There are two sets of gain to tune in the stabilizer: _admittance gains_ (force control) and _DCM tracking gains_ (position control). We cannot achieve perfect position and force control at the same time due to delays and modelling errors; what we are aiming for is a compromise between the two, for a given task (usually walking).
+There are two sets of gain to tune in the stabilizer: _admittance gains_ (force control) and _DCM tracking gains_ (floating base control). We cannot achieve perfect position and force control at the same time due to delays and modelling errors; what we are aiming for is a compromise between the two, for a given task (usually walking).
 
 As a first approximation, we can imagine that these gains tune the compliance/stiffness of the floating base of the robot (recall that we don't control the DCM _per se_ but [because it is the best way to control the floating base](https://scaron.info/slides/jpl-2019.pdf#page=28)). Larger admittances make the floating base more compliant, improving force control in the short term but degrading position tracking in the long term. Meanwhile, larger DCM tracking gains make the floating base stiffer, improving position tracking in the short term but yielding oscillations for high values. The threshold at which these oscillations appear depends on admittances (larger admittances lower the threshold).
 
 Here is the list of main gains to configure and their rule-of-thumb effect:
 
+### DCM Tracking
+
 <table>
 <tr><td><b>Gain</b></td><td><b>Effect of increasing</b></td></tr>
-<tr><td>LIPM tracking: <i>DCMp</i></td><td>Stiffens position control</td></tr>
-<tr><td>LIPM tracking: <i>DCMi</i></td><td>Reduces steady-state error, stiffens position controller</td></tr>
-<tr><td>LIPM tracking: <i>ZMP</i></td><td>Damps oscillations (allows higher <i>DCMp</i>) but increases position compliance</td></tr>
-<tr><td>Foot admittance: <i>CoPx</i></td><td>Improves CoP control but increases sagittal position compliance</td></tr>
-<tr><td>Foot admittance: <i>CoPy</i></td><td>Improves CoP control but increases lateral position compliance</td></tr>
-<tr><td>Foot admittance: <i>DFz</i></td><td>Improves foot pressure tracking in double support, can yield vertical oscillations</td></tr>
-<tr><td>CoM admittance: <i>Ax</i></td><td>Improves ZMP control but increases sagittal position compliance</td></tr>
-<tr><td>CoM admittance: <i>Ay</i></td><td>Improves ZMP control but increases lateral position compliance</td></tr>
+<tr><td><i>Proportional</i></td><td>Stiffens position control</td></tr>
+<tr><td><i>Integral</i></td><td>Reduces steady-state error, stiffens position controller</td></tr>
+<tr><td><i>ZMP</i></td><td>Damps oscillations (allows higher proportional gain) but increases position compliance</td></tr>
+</table>
+
+### Admittance control
+
+<table>
+<tr><td><b>Gain</b></td><td><b>Effect of increasing</b></td></tr>
+<tr><td>Foot: <i>CoPx</i></td><td>Improves CoP control but increases sagittal position compliance</td></tr>
+<tr><td>Foot: <i>CoPy</i></td><td>Improves CoP control but increases lateral position compliance</td></tr>
+<tr><td>Legs: <i>DFz</i></td><td>Improves foot pressure tracking in double support, can yield vertical 
+oscillations</td></tr>
+<tr><td>Legs: <i>DFz damping</i></td><td>Damps potential oscillations in double support</td></tr>
+<tr><td>CoM: <i>Ax</i></td><td>Improves ZMP control but increases sagittal position compliance</td></tr>
+<tr><td>CoM: <i>Ay</i></td><td>Improves ZMP control but increases lateral position compliance</td></tr>
 </table>
 
 You can debug them with the ``Tracking DCM X/Y`` and ``Tracking DCM-ZMP X/Y`` plots, except for the foot *DFz* admittance which is better checked in ``Foot pressure both``.
-
-Additionally, there are three gains for vertical drift control:
-
-<table>
-<tr><td><b>Gain</b></td><td><b>Effect of increasing</b></td></tr>
-<tr><td>VDC: <i>frequency</i></td><td>Faster foot height averaging in double support</td></tr>
-<tr><td>VDC: <i>stiffness</i></td><td>Faster foot height drift correction in single support</td></tr>
-<tr><td>VDC: <i>damping</i></td><td>Damps potential oscillations in double support</td></tr>
-</table>
-
-These gains are not critical, their purpose is to avoid long-term drift after several steps. Use the ``Swing foot Z`` plot to debug them.
 
 # Standing tests
 
@@ -73,3 +72,15 @@ Although DCM tracking is improved at the beginning of the first step, we can see
 # Walking forward
 
 ...
+
+## Other gains
+
+Additionally, there are two gains for vertical drift control:
+
+<table>
+<tr><td><b>Gain</b></td><td><b>Effect of increasing</b></td></tr>
+<tr><td><i>frequency</i></td><td>Faster foot height averaging in double support</td></tr>
+<tr><td><i>stiffness</i></td><td>Faster foot height drift correction in single support</td></tr>
+</table>
+
+These gains are not critical, their purpose is to avoid long-term drift after several steps. Use the ``Swing foot Z`` plot to debug them.
