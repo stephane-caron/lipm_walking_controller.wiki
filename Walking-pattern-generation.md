@@ -1,6 +1,9 @@
-Footstep plans are stored per robot model in the controller's [configuration
+Walking pattern generation produces a dynamically-consistent reference trajectory that will be tracked by feedback control on the real robot. In this controller, reference trajectories consists of center of mass (CoM) and swing foot targets sent to the whole-body controller. They can be configured via _footstep plans_ in the main [configuration
 file](https://github.com/stephane-caron/lipm\_walking\_controller/blob/master/etc/LIPMWalking.conf.cmake).
-Each plan specifies:
+
+## Footstep plans
+
+Footstep plans are stored per robot model in the configuration file. Each plan specifies:
 
 - Phase durations for single and double support
 - Apex height for swing foot trajectories
@@ -29,13 +32,9 @@ in its reference half-sitting configuration, and will be adapted at run time by
 the controller. The third and four contacts keep foot center frames at the same
 location so that the robot steps in place.
 
-## Walking pattern generation
+## Velocity references
 
-Footstep plans include some additional information that is forwarded to the walking pattern generator.
-
-### Velocity references
-
-Each contact in the plan can provide a reference velocity, which corresponds to the velocity that we would like the (center of mass of the) robot to have while this contact is the supporting one. For example, the default plan for walking forward with 20-cm long steps includes a reference:
+Footstep plans include some additional information that is forwarded to the walking pattern generator. For starters, each contact in the plan can provide a reference velocity, which corresponds to the velocity that we would like the (center of mass of the) robot to have while this contact is the supporting one. For example, the default plan for walking forward with 20-cm long steps includes a reference:
 
 ```json
 "forward_20cm_steps":
@@ -57,12 +56,26 @@ Each contact in the plan can provide a reference velocity, which corresponds to 
 }
 ```
 
-### Cost function weights
+## Center-of-mass trajectory parameters
 
-Walking pattern generation is realized by [linear model predictive control](https://hal.inria.fr/inria-00390462/document) with a cost function that penalizes:
+Center of mass trajectories are computed by [linear model predictive control](https://hal.inria.fr/inria-00390462/document) with a cost function that penalizes:
 
 - ZMP deviation from a reference (default weight: 1000)
 - CoM velocity deviation from a reference (default weight: 10)
 - CoM jerk (default weight: 1)
 
-These weights can be adapted to include additional problem knowledge. For example, in stair climbing phase durations are longer and height variations cause more lateral sway, and we found experimentally that walking pattern with less lateral sway (in practice: increase the lateral CoM velocity weight to 300) are better tracked. We do the same for lateral stepping.
+These weights can be adapted to include additional problem knowledge. For example, in stair climbing phase durations are longer and height variations cause more lateral sway, and we found experimentally that walking pattern with less lateral sway (in practice: increase the lateral CoM velocity weight to 300) are better tracked. Thus, the configuration for this plan includes:
+
+```json
+"mpc":
+{
+  "weights":
+  {
+    "jerk": 1.0,
+    "vel": [10.0, 300.0],
+    "zmp": 1000.0
+  }
+}
+```
+
+We do the same for lateral stepping.
