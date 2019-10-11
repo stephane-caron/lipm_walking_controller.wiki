@@ -56,7 +56,7 @@ Footstep plans include some additional information that is forwarded to the walk
 }
 ```
 
-## Center-of-mass trajectory parameters
+## Center-of-mass trajectory
 
 Center of mass trajectories are computed by [linear model predictive control](https://hal.inria.fr/inria-00390462/document) with a cost function that penalizes:
 
@@ -79,3 +79,38 @@ These weights can be adapted to include additional problem knowledge. For exampl
 ```
 
 We do the same for lateral stepping.
+
+## Phase durations
+
+Phase durations determine significantly how dynamic your walking pattern is. Initial and final DSP durations are usually longer so that the robot has enough time to build up and clear out linear momentum, respectively. They can be configured with the following parameters:
+
+- ``init_dsp_duration``
+- ``single_support_duration``
+- ``double_support_duration``
+- ``final_dsp_duration``
+
+## Swing foot trajectory
+
+Swing foot trajectories are computed by polynomial interpolation. They consist of three phases:
+
+- Takeoff: foot is lifted to break contact without sliding on it
+- Aerial phase: foot is in the air and translates towards its target
+- Landing: foot translates along the target normal to establish contact
+
+The total duration of all three phases is the single support duration. Their shape and durations can be configured with the following parameters:
+
+- ``takeoff_duration``: must be less than ``single_support_duration``
+- ``takeoff_pitch``: ankle pitch offset to generate a toe-off motion
+- ``swing_height``: apex height of the trajectory
+- ``landing_duration``: must be less than ``single_support_duration``
+- ``landing_pitch``: ankle pitch offset to generate a heel-strike motion
+
+These parameters apply to the whole plan when they are provided at the root of the plan dictionary. They can also be given in the ``swing`` field of a given contact: in this case, parameters apply to the swing foot trajectory _starting from_ this contact. For example, in stair climbing with a leading left leg, right swing foot trajectories include toe-off:
+
+```json
+{
+  "surface": "RightFootCenter",
+  "pose": { "translation": [0.24,  -0.09, 0.185] },
+  "swing": { "takeoff_offset": [-0.03, 0.0, 0.0], "takeoff_pitch": 0.6 }
+},
+```
