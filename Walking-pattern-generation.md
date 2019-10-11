@@ -32,7 +32,9 @@ in its reference half-sitting configuration, and will be adapted at run time by
 the controller. The third and four contacts keep foot center frames at the same
 location so that the robot steps in place.
 
-## Velocity references
+## Center-of-mass trajectory
+
+### Velocity references
 
 Footstep plans include some additional information that is forwarded to the walking pattern generator. For starters, each contact in the plan can provide a reference velocity, which corresponds to the velocity that we would like the (center of mass of the) robot to have while this contact is the supporting one. For example, the default plan for walking forward with 20-cm long steps includes a reference:
 
@@ -56,7 +58,7 @@ Footstep plans include some additional information that is forwarded to the walk
 }
 ```
 
-## Center-of-mass trajectory
+### Model predictive control
 
 Center of mass trajectories are computed by [linear model predictive control](https://hal.inria.fr/inria-00390462/document) with a cost function that penalizes:
 
