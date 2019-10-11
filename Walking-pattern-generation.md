@@ -58,7 +58,7 @@ Footstep plans include some additional information that is forwarded to the walk
 }
 ```
 
-### Model predictive control
+### Trajectory optimization
 
 Center of mass trajectories are computed by [linear model predictive control](https://hal.inria.fr/inria-00390462/document) with a cost function that penalizes:
 
