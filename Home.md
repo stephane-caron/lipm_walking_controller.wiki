@@ -1,6 +1,10 @@
-In this wiki you can find the following documentation:
+## Getting started
 
 - [[Getting into the code]]
 - [[Graphical user interface]]
+- [[Transformation matrices]]
+
+## Walking
+
 - [[Tuning the stabilizer]]
 - [[Walking pattern generation]]
