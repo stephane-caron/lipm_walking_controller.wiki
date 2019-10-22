@@ -9,6 +9,20 @@ In an mc\_rtc controller, there are two main functions:
 - [Controller::Controller()](https://github.com/stephane-caron/lipm_walking_controller/blob/3dd1ff0aa7907f60cd805548fc7e8333abf58351/src/Controller.cpp#L29) initializes tasks and internal objects such as, in this controller, the [stabilizer](https://github.com/stephane-caron/lipm_walking_controller/blob/master/src/Stabilizer.cpp) and [walking pattern generator](https://github.com/stephane-caron/lipm_walking_controller/blob/master/src/ModelPredictiveControl.cpp).
 - [Controller::run()](https://github.com/stephane-caron/lipm_walking_controller/blob/3dd1ff0aa7907f60cd805548fc7e8333abf58351/src/Controller.cpp#L527) is the main function which is called at every control cycle. When this function returns, all tasks should have been updated properly.
 
+## Main controller attributes
+
+The ``Controller`` class has some main attributes that you will see everywhere in the code:
+
+- ``controlRobot()``: robot state output by the QP-based whole-body controller
+- ``mpc()``: model-predictive-control problem solver used for walking pattern generation
+- ``pendulum()``: holds the reference state (CoM position, velocity, ZMP, ...) from the walking pattern 
+- ``preview``: current solution trajectory from the walking pattern generator
+- ``plan``: current footstep plan
+- ``realRobot()``: estimated robot state
+- ``stabilizer()``: balance feedback control component that updates task targets
+
+As a general rule, look out for documentation in [header files](https://github.com/stephane-caron/lipm_walking_controller/tree/master/include/lipm_walking).
+
 ## Finite state machine
 
 The last instruction in the controller's ``run()`` function calls ``mc_control::fsm::Controller::run()``, which runs the main function of the current state in the finite state machine (FSM). Check out how the FSM works in the [FSM wiki page](https://gite.lirmm.fr/multi-contact/mc_rtc/wikis/FSMController). The four states in the walking controller's FSM are described in the [[Graphical user interface]] guide:
