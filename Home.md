@@ -2,6 +2,7 @@
 
 - [[Getting into the code]]
 - [[Graphical user interface]]
+- [[Installation]]
 - [[Transformation matrices]]
 
 ## Walking
