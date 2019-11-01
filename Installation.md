@@ -1,6 +1,6 @@
 Compilation has been tested on Ubuntu 14.04 (gcc/clang) with ROS Indigo and Ubuntu 16.04 (gcc) with ROS Kinetic.
 
-### Dependencies
+## Dependencies
 
 Compilation requires:
 
@@ -20,7 +20,7 @@ The following dependencies are not publicly released but available upon request 
 * [mc\_rtc\_ros](https://gite.lirmm.fr/multi-contact/mc_rtc_ros): ROS tools for mc\_rtc
 * [mc\_rtc\_ros\_data](https://gite.lirmm.fr/multi-contact/mc_rtc_ros_data): ROS environment and object descriptions for mc\_rtc
 
-### Building from source on Linux
+## Building from source on Linux
 
 Link `lipm_walking_controller` from the source folder of your catkin workspace, then follow the standard catkin workflow:
 ```sh
@@ -28,9 +28,9 @@ catkin_make -DCMAKE_BUILD_TYPE=RelWithDebInfo && catkin_make install
 ```
 To avoid a ``sudo`` at ``catkin_make install`` you can change ownership or permissions of the ``/usr/local/lib/mc_controller`` folder.
 
-### Troubleshooting
+## Troubleshooting
 
-#### Robot falls disarticulated when starting the simulation
+### Robot falls disarticulated when starting the simulation
 
 This is likely due to Choreonoid failing to load the PDcontroller RTC. Open the
 "Message" view and check for error messages.
