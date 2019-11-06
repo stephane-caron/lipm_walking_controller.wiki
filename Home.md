@@ -9,3 +9,7 @@
 
 - [[Tuning the stabilizer]]
 - [[Walking pattern generation]]
+
+## Advanced: for developers
+
+- [[Writing a new pattern generator]]
