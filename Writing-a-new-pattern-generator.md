@@ -8,10 +8,7 @@ The controller holds an instance ``Controller::mpc_`` of the ``ModelPredictiveCo
 
 Walking states (SingleSupport and DoubleSupport) call ``Controller::updatePreview`` to update the pattern generator state, solve its optimization problem and store the resulting trajectory in ``Controller::preview``. The preview is then integrated into ``Controller::pendulum_``, which holds the reference state of the CoM and ZMP used by the stabilizer.
 
-# Problem class
+# In short
 
-...
-
-# Preview class
-
-...
+- Update ``ModelPredictiveControl`` class
+- Update the corresponding integrators in ``Preview`` class
