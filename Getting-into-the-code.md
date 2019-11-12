@@ -21,7 +21,7 @@ The ``Controller`` class has some main attributes that you will see everywhere i
 - ``realRobot()``: estimated robot state
 - ``stabilizer()``: balance feedback control component that updates task targets
 
-As a general rule, look out for documentation in [header files](https://github.com/stephane-caron/lipm_walking_controller/tree/master/include/lipm_walking).
+As a general rule, look out for documentation in header files or on the [API documentation](https://scaron.info/doc/lipm_walking_controller/).
 
 ## Finite state machine
 

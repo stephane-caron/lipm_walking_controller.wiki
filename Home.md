@@ -7,7 +7,7 @@
 
 ## Walking
 
-- [[Tuning the stabilizer]]
+- [Tuning the stabilizer](https://scaron.info/doc/lipm_walking_controller/stabilizer.html)
 - [[Walking pattern generation]]
 
 ## Advanced: for developers
