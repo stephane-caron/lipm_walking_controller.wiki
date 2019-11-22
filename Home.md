@@ -2,7 +2,7 @@
 
 - [[Getting into the code]]
 - [[Graphical user interface]]
-- [[Installation instructions]]
+- [Installation instructions](https://scaron.info/doc/lipm_walking_controller/build.html)
 - [[Transformation matrices]]
 
 ## Walking
