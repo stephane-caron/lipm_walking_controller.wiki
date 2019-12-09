@@ -1,6 +1,6 @@
 ## Getting started
 
-- [[Getting into the code]]
+- [Getting into the code](https://scaron.info/doc/lipm_walking_controller/overview.html)
 - [[Graphical user interface]]
 - [Installation instructions](https://scaron.info/doc/lipm_walking_controller/build.html)
 - [[Transformation matrices]]
