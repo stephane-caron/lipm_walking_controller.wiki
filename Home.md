@@ -1,16 +1,16 @@
-## Getting started
+This Wiki curates discussions that happened in GitHub issues. For anything else, make sure you check out the [Doxygen documentation](https://scaron.info/doc/lipm_walking_controller/) of the controller.
 
-- [Using the Docker image](https://scaron.info/doc/lipm_walking_controller/docker.html)
-- [Getting into the code](https://scaron.info/doc/lipm_walking_controller/overview.html)
+## On this wiki
+
 - [[Graphical user interface]]
 - [[Transformation matrices]]
-
-## Walking
-
-- [Tuning the stabilizer](https://scaron.info/doc/lipm_walking_controller/stabilizer.html)
 - [[Walking pattern generation]]
+- [[Writing a new pattern generator]]
 
-## Advanced: for developers
+## In the documentation
 
 - [Building from source](https://scaron.info/doc/lipm_walking_controller/build.html)
-- [[Writing a new pattern generator]]
+- [Using the Docker image](https://scaron.info/doc/lipm_walking_controller/docker.html)
+- [Overview of the code](https://scaron.info/doc/lipm_walking_controller/overview.html)
+- [Tuning the stabilizer](https://scaron.info/doc/lipm_walking_controller/stabilizer.html)
+- [Troubleshooting](https://scaron.info/doc/lipm_walking_controller/troubleshooting.html)
