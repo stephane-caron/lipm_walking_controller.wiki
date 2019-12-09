@@ -1,8 +1,8 @@
 ## Getting started
 
+- [Using the Docker image](https://scaron.info/doc/lipm_walking_controller/docker.html)
 - [Getting into the code](https://scaron.info/doc/lipm_walking_controller/overview.html)
 - [[Graphical user interface]]
-- [Installation instructions](https://scaron.info/doc/lipm_walking_controller/build.html)
 - [[Transformation matrices]]
 
 ## Walking
@@ -12,4 +12,5 @@
 
 ## Advanced: for developers
 
+- [Building from source](https://scaron.info/doc/lipm_walking_controller/build.html)
 - [[Writing a new pattern generator]]
