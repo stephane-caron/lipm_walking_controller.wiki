@@ -1,0 +1,5 @@
+Walking stabilization requires estimates for the CoM position (used in wrench distribution) and velocity (used to compute the DCM and perform feedback). Currently the CoM observer is not explicitly factored in the code, but the process goes as follows:
+
+- The [FloatingBaseObserver](https://scaron.info/doc/lipm_walking_controller/structlipm__walking_1_1_floating_base_observer.html) estimates the translation and orientation of the floating base. It relies on [IMU with anchor frame estimation](https://scaron.info/teaching/floating-base-estimation.html), which is the _de facto_ standard nowadays.
+- [Controller::updateRealFromKinematics](https://scaron.info/doc/lipm_walking_controller/structlipm__walking_1_1_controller.html#af903c7ae95e53fbd687a218e52f91eb6) computes the CoM position and its velocity by combining joint encoder measurements with the floating base estimate.
+- The CoM state is finally forwarded to [Stabilizer::updateState](https://scaron.info/doc/lipm_walking_controller/structlipm__walking_1_1_stabilizer.html#a98b31d139feb6dc70b0b8c73a8b4437a).
