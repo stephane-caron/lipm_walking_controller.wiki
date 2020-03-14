@@ -2,10 +2,11 @@ This Wiki curates discussions that happened in GitHub issues. For anything else,
 
 ## On this wiki
 
+- [[CoM admittance control]]
 - [[CoM state observation]]
 - [[Graphical user interface]]
 - [[Transformation matrices]]
-- [[Walking pattern generation]]
+- [[Walking pattern configuration]]
 - [[Writing a new pattern generator]]
 
 ## In the documentation
