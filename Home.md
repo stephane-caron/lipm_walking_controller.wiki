@@ -2,9 +2,9 @@ This Wiki curates discussions that happened in GitHub issues. For anything else,
 
 ## On this wiki
 
-- [[CoM admittance control]]
 - [[CoM state observation]]
 - [[Graphical user interface]]
+- [[Pros and cons of CoM admittance control]]
 - [[Transformation matrices]]
 - [[Walking pattern configuration]]
 - [[Writing a new pattern generator]]
