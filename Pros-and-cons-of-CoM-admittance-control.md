@@ -2,7 +2,7 @@ You will notice in the default configuration of the controller CoM admittance co
 
 ### Pro: it helps balance under ZMP saturation
 
-Historically, CoM admittance control has helped us (1) improve sagittal sway on HRP-4 while stair climbing ([September 2018 experiment](https://www.youtube.com/watch?v=vFCFKAunsYM)) and (2) improve lateral stepping with 0.7/0.1 phase durations. ZMPCC mostly helps when the ZMP saturates its support area (see [Fig. 3 of the manuscript](https://hal.archives-ouvertes.fr/hal-01875387/document)). It can then be used for disturbance rejection, in particular if your walking controller does not have automatic stepping (like the present version of this controller!).
+Historically, CoM admittance control has helped us (1) improve sagittal sway on HRP-4 while stair climbing (_e.g._ in [this experiment](https://www.youtube.com/watch?v=vFCFKAunsYM)) and (2) improve lateral stepping with 0.7/0.1 phase durations. ZMPCC mostly helps when the ZMP saturates its support area (see [Fig. 3 of the manuscript](https://hal.archives-ouvertes.fr/hal-01875387/document)). It can then be used for disturbance rejection, in particular if your walking controller does not have automatic stepping (like the present version of this controller!).
 
 Note that, if your robot saturates ZMP constraints during nominal walking, then I would recommend you focus on improving your walking pattern rather than increasing CoM admittances.
 
