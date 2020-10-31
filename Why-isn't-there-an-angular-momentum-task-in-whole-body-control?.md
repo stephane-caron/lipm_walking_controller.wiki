@@ -17,7 +17,7 @@ In this code, ``X_0_a`` is the transform from the world to the [ankle frame](htt
     pelvisOrientation_ = Eigen::Matrix3d::Identity();
 ```
 
-then the variations of ankle joint angles due to admittance control would propagate uncompensated to the hip, which would in turn sway the upper body. This choice of rotating the pelvis with the anchor frame makes 
+then the variations of ankle joint angles due to admittance control would propagate uncompensated to the hip, which would in turn sway the upper body. This choice of rotating the pelvis with the anchor frame helps the humanoid [adapt to unmodeled terrain variations](https://www.youtube.com/watch?v=MxSJtEKkZE0).
 
 ### Relation to angular momentum
 
