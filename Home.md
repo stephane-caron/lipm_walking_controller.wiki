@@ -2,12 +2,12 @@ This Wiki curates discussions that happened in GitHub issues.
 
 ## Frequently asked questions
 
-- [[What are the pros and cons of CoM admittance control?]]
+- [[Can I write my own walking pattern generator?]]
+- [[How can I configure new walking trajectories?]]
 - [[How is the CoM state estimated in this code?]]
 - [[How to use the graphical user interface?]]
+- [[What are the pros and cons of CoM admittance control?]]
 - [[What does the X_a_b notation mean?]]
-- [[How to define new walking trajectories?]]
-- [[Can I write my own walking pattern generator?]]
 
 ## Documentation
 
