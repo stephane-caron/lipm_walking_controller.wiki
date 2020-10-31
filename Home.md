@@ -7,7 +7,7 @@ This Wiki curates discussions that happened in GitHub issues.
 - [[How to use the graphical user interface?]]
 - [[How to read the X_a_b notation for transformation matrices?]]
 - [[How to define new walking trajectories?]]
-- [[Writing a new pattern generator]]
+- [[Can I write my own walking pattern generator?]]
 
 ## Documentation
 
