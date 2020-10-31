@@ -8,6 +8,7 @@ This Wiki curates discussions that happened in GitHub issues.
 - [[How to use the graphical user interface?]]
 - [[What are the pros and cons of CoM admittance control?]]
 - [[What does the X_a_b notation mean?]]
+- [[Why isn't there an angular momentum task in whole body control?]]
 
 ## Documentation
 
