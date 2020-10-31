@@ -1,4 +1,4 @@
-This Wiki curates discussions that happened in GitHub issues. For anything else, make sure you check out the [Doxygen documentation](https://scaron.info/doc/lipm_walking_controller/) of the controller.
+This Wiki curates discussions that happened in GitHub issues.
 
 ## Frequently asked questions
 
