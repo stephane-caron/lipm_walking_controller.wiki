@@ -4,7 +4,7 @@ This Wiki curates discussions that happened in GitHub issues.
 
 - [[What are the pros and cons of CoM admittance control?]]
 - [[How is the CoM state estimated in this code?]]
-- [[Graphical user interface]]
+- [[How to use the graphical user interface?]]
 - [[Transformation matrices]]
 - [[Walking pattern configuration]]
 - [[Writing a new pattern generator]]
