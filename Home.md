@@ -6,7 +6,7 @@ This Wiki curates discussions that happened in GitHub issues.
 - [[How is the CoM state estimated in this code?]]
 - [[How to use the graphical user interface?]]
 - [[How to read the X_a_b notation for transformation matrices?]]
-- [[Walking pattern configuration]]
+- [[How to define new walking trajectories?]]
 - [[Writing a new pattern generator]]
 
 ## Documentation
