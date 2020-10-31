@@ -3,7 +3,7 @@ This Wiki curates discussions that happened in GitHub issues.
 ## Frequently asked questions
 
 - [[What are the pros and cons of CoM admittance control?]]
-- [[CoM state observation]]
+- [[How is the CoM state estimated in this code?]]
 - [[Graphical user interface]]
 - [[Transformation matrices]]
 - [[Walking pattern configuration]]
