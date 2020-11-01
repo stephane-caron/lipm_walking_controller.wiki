@@ -1,6 +1,6 @@
 This Wiki curates discussions that happened in GitHub issues.
 
-## Selected questions
+## Questions
 
 - [[Can I write my own walking pattern generator?]]
 - [[How can I configure new walking trajectories?]]
