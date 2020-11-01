@@ -14,6 +14,10 @@ The ZMP trajectory obtained by solving the MPC problem is continuous and (roughl
 
 For historical details, the controller adopted the "no DSP inequality" simplification as of [2a1220d](https://github.com/stephane-caron/lipm_walking_controller/commit/2a1220daa1f87556cc86fc2e3efc8de8c8b4f30b). This explains why there is no difference between horizontal walking and stair climbing in this MPC: as long as foot contacts are horizontal, they need not be coplanar and we don't have to decide in which plane to consider the ZMP during DSP.
 
-### ZMP for non-horizontal contacts
+### Can I try modeling ZMP height variations during stair climbing?
 
-The [ZMP of a wrench](https://scaron.info/teaching/zero-tilting-moment-point.html) is actually an axis rather than a point. We can intersect it with a plane to obtain a point for practical purposes, but it is not necessary and other parameterizations such as the [eCMP or VRP](https://doi.org/10.1109/TRO.2015.2405592) do not resort to that. When walking on flat floor, taking this plane as the floor plane has practical advantages (for instance, the ZMP support area then becomes the convex hull of ground contact points, although this construction is not valid in general). In the general case, we can always [take the ZMP in any plane and construct its support area by polyhedral projection](https://hal.archives-ouvertes.fr/hal-02108589/document).
+Absolutely. A great way to add vertical height variations to the MPC of this controller and is described in [this paper](https://hal.inria.fr/hal-01418355/document). It is also a linear MPC problem so you can keep the solver and only update the matrix and vector calculations.
+
+### Can we use the ZMP for non-horizontal contacts?
+
+Yes we can! The [ZMP of a wrench](https://scaron.info/teaching/zero-tilting-moment-point.html) is actually an axis rather than a point. We can intersect it with a plane to obtain a point for practical purposes, but it is not necessary and other parameterizations such as the [eCMP or VRP](https://doi.org/10.1109/TRO.2015.2405592) do not resort to that. When walking on flat floor, taking this plane as the floor plane has practical advantages (for instance, the ZMP support area then becomes the convex hull of ground contact points, although this construction is not valid in general). In the general case, we can always [take the ZMP in any plane and construct its support area by polyhedral projection](https://hal.archives-ouvertes.fr/hal-02108589/document).
