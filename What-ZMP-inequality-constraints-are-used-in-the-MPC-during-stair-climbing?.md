@@ -12,7 +12,7 @@ During DSP, the ZMP is strongly encouraged (highest weight in the objective func
 
 The ZMP trajectory obtained by solving the MPC problem is continuous and (roughly) piecewise linear. In the [version from the University of Rome](https://arxiv.org/pdf/1901.08505.pdf), which parameterizes trajectories in ZMP velocity rather than CoM jerk, it is exactly piecewise linear. Next, by convexity of the support area, a necessary and sufficient condition to ensure that the ZMP lies inside the area during DSP is that (1) it lies in the previous SSP area at the beginning of DSP and (2) it lies in the next SSP area at the end of DSP. Then, at every discretized MPC time step, we end up only checking SSP areas.
 
-For historical details, the controller adopted this simplification as of [2a1220d](https://github.com/stephane-caron/lipm_walking_controller/commit/2a1220daa1f87556cc86fc2e3efc8de8c8b4f30b). This explains why there is no difference between horizontal walking and stair climbing in this MPC: as long as foot contacts are horizontal, they need not be coplanar and we don't have to decide in which plane to consider the ZMP during DSP.
+For historical details, the controller adopted the "no DSP inequality" simplification as of [2a1220d](https://github.com/stephane-caron/lipm_walking_controller/commit/2a1220daa1f87556cc86fc2e3efc8de8c8b4f30b). This explains why there is no difference between horizontal walking and stair climbing in this MPC: as long as foot contacts are horizontal, they need not be coplanar and we don't have to decide in which plane to consider the ZMP during DSP.
 
 ### ZMP for non-horizontal contacts
 
