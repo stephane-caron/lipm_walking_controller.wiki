@@ -1,4 +1,4 @@
-You will notice in the default configuration of the controller CoM admittance control (ZMPCC) is disabled. The motivation for this is that ZMPCC has both upsides and downsides, and we leave it to the user to enable it on a case by case basis. In what follows, we discuss these pros and cons in the context where ZMPCC is used *in parallel* with the two other force control laws of LIPM stabilization (ankle- and leg-based admittance).
+You will notice in the default configuration of the controller that CoM admittance control (ZMPCC) is disabled. The motivation for this is that ZMPCC has both upsides and downsides, and we leave it to the user to enable it on a case by case basis. In what follows, we discuss these pros and cons in the context where ZMPCC is used *in parallel* with the two other force control laws of LIPM stabilization (ankle- and leg-based admittance).
 
 ### Pro: it helps balance under ZMP saturation
 
